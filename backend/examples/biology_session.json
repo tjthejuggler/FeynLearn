@@ -1,0 +1,90 @@
+{
+  "session_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "timestamp": "2024-02-20T10:15:00Z",
+  "dewey_decimal": "571.6",
+  "subject_title": "Cell Biology - Cellular Respiration",
+  "subject_hierarchy": [
+    "500 Science",
+    "570 Biology",
+    "571 Physiology",
+    "571.6 Cell metabolism"
+  ],
+  "claims": [
+    {
+      "claim_id": "d8b864a2-65c3-461e-b9fb-e65f5628609d",
+      "text": "Cellular respiration occurs in the mitochondria",
+      "is_true": true,
+      "error_type": null,
+      "correct_version": null,
+      "reasoning_gap": null,
+      "confidence": "high"
+    },
+    {
+      "claim_id": "c37109ed-9bdc-4f96-a569-247c691a6d0c",
+      "text": "Photosynthesis and cellular respiration are opposite processes",
+      "is_true": false,
+      "error_type": "logical",
+      "correct_version": null,
+      "reasoning_gap": "Oversimplified the relationship by focusing only on the chemical equations without considering the mechanisms and purposes",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "2a68a5bb-eecf-46a3-aeec-72a804a71678",
+      "text": "Glycolysis produces 2 ATP molecules per glucose",
+      "is_true": true,
+      "error_type": null,
+      "correct_version": null,
+      "reasoning_gap": null,
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "da13806e-2fdc-48fa-9f54-d88d0cb433ca",
+      "text": "The electron transport chain directly produces ATP",
+      "is_true": false,
+      "error_type": "factual",
+      "correct_version": "The electron transport chain creates a proton gradient that drives ATP synthase, which produces ATP. The chain itself doesn't directly produce ATP.",
+      "reasoning_gap": null,
+      "confidence": "low"
+    },
+    {
+      "claim_id": "b64964b6-f2af-4dba-a09c-f94b8bdd7381",
+      "text": "Aerobic respiration produces more ATP than anaerobic respiration",
+      "is_true": true,
+      "error_type": null,
+      "correct_version": null,
+      "reasoning_gap": null,
+      "confidence": "high"
+    }
+  ],
+  "unknown_facts": [
+    {
+      "fact_id": "e9067181-137b-4125-9cb8-b38a6ba2d2b5",
+      "description": "The exact mechanism of ATP synthase and how it uses the proton gradient",
+      "question": "What is the exact mechanism of ATP synthase and how it uses the proton gradient?",
+      "context": "I know it produces ATP using a gradient, but not the detailed mechanism",
+      "category": "gap",
+      "related_claims": ["d8b864a2-65c3-461e-b9fb-e65f5628609d", "da13806e-2fdc-48fa-9f54-d88d0cb433ca"]
+    },
+    {
+      "fact_id": "7c7ddac2-19d6-492c-86f4-41388e4117a6",
+      "description": "How many NADH and FADH2 molecules are produced in the Krebs cycle",
+      "question": "How many NADH and FADH2 molecules are produced in the Krebs cycle?",
+      "context": "I know these molecules are important but don't remember the exact numbers",
+      "category": "gap",
+      "related_claims": ["d8b864a2-65c3-461e-b9fb-e65f5628609d"]
+    },
+    {
+      "fact_id": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+      "description": "What happens to pyruvate in anaerobic conditions in different organisms",
+      "question": "What happens to pyruvate in anaerobic conditions in different organisms?",
+      "context": "I know fermentation occurs but not the specific pathways in different organisms",
+      "category": "gap",
+      "related_claims": ["b64964b6-f2af-4dba-a09c-f94b8bdd7381"]
+    }
+  ],
+  "metadata": {
+    "duration_minutes": 30,
+    "llm_model": "gpt-4",
+    "session_type": "explanation"
+  }
+}

@@ -1,0 +1,244 @@
+.prompt-panel {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+.prompt-panel h2 {
+  margin: 0 0 8px 0;
+  color: #2c3e50;
+  font-size: 24px;
+}
+
+.prompt-panel-description {
+  margin: 0 0 20px 0;
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.prompt-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prompt-button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.prompt-button:hover:not(:disabled) {
+  background: #e9ecef;
+  border-color: #3498db;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+}
+
+.prompt-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.prompt-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.prompt-button.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+  color: white;
+}
+
+.prompt-button.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5568d3 0%, #63408b 100%);
+  border-color: #5568d3;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.prompt-button.primary .prompt-button-title,
+.prompt-button.primary .prompt-button-desc {
+  color: white;
+}
+
+.prompt-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.prompt-button-content {
+  flex: 1;
+}
+
+.prompt-button-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: #2c3e50;
+  margin-bottom: 4px;
+}
+
+.prompt-button-desc {
+  font-size: 13px;
+  color: #7f8c8d;
+}
+
+.prompt-button-group {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.prompt-button-group .prompt-button {
+  flex: 1;
+}
+
+.dewey-select {
+  padding: 8px 12px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+  min-width: 200px;
+}
+
+.dewey-select:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.dewey-toggle {
+  padding: 8px 16px;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.dewey-toggle:hover {
+  background: #e9ecef;
+  border-color: #3498db;
+}
+
+.prompt-preview {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+}
+
+.prompt-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.prompt-preview-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+.close-preview {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #7f8c8d;
+  padding: 4px 8px;
+  line-height: 1;
+}
+
+.close-preview:hover {
+  color: #e74c3c;
+}
+
+.prompt-preview-text {
+  background: white;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #2c3e50;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.prompt-preview-note {
+  margin: 12px 0 0 0;
+  font-size: 13px;
+  color: #27ae60;
+  font-weight: 500;
+}
+
+.prompt-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #e9ecef;
+  border-top-color: #3498db;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .prompt-panel {
+    padding: 16px;
+  }
+
+  .prompt-button {
+    padding: 12px 16px;
+  }
+
+  .prompt-icon {
+    font-size: 24px;
+  }
+
+  .prompt-button-title {
+    font-size: 14px;
+  }
+
+  .prompt-button-desc {
+    font-size: 12px;
+  }
+
+  .prompt-button-group {
+    flex-direction: column;
+  }
+
+  .dewey-select {
+    min-width: 100%;
+  }
+}

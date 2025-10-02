@@ -1,0 +1,90 @@
+{
+  "session_id": "550e8400-e29b-41d4-a716-446655440000",
+  "timestamp": "2024-01-15T14:30:00Z",
+  "dewey_decimal": "531.1",
+  "subject_title": "Classical Mechanics - Newton's Laws",
+  "subject_hierarchy": [
+    "500 Science",
+    "530 Physics",
+    "531 Classical Mechanics",
+    "531.1 Newton's Laws"
+  ],
+  "claims": [
+    {
+      "claim_id": "5a44fd61-e475-4f9f-8a67-51502ee15ce6",
+      "text": "Newton's first law states that objects in motion stay in motion unless acted upon by an external force",
+      "is_true": true,
+      "error_type": null,
+      "correct_version": null,
+      "reasoning_gap": null,
+      "confidence": "high"
+    },
+    {
+      "claim_id": "8dc1ebd7-b327-4b28-98be-3eb3a70fdac4",
+      "text": "Force equals mass times velocity, so F=mv",
+      "is_true": false,
+      "error_type": "factual",
+      "correct_version": "Force equals mass times acceleration (F=ma), not velocity",
+      "reasoning_gap": null,
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "11517c24-6c13-4ce1-a142-9cee645476f8",
+      "text": "If all forces on an object are balanced, the object must be stationary",
+      "is_true": false,
+      "error_type": "logical",
+      "correct_version": null,
+      "reasoning_gap": "Confused zero net force with zero velocity. Failed to consider that balanced forces mean zero acceleration, not zero velocity. An object moving at constant velocity has balanced forces.",
+      "confidence": "low"
+    },
+    {
+      "claim_id": "7011a4ee-e702-4f83-8aa6-9ba12a8522f4",
+      "text": "Newton's third law means that if I push on a wall, the wall pushes back with equal force",
+      "is_true": true,
+      "error_type": null,
+      "correct_version": null,
+      "reasoning_gap": null,
+      "confidence": "high"
+    },
+    {
+      "claim_id": "bdd31499-66de-4fae-8d6e-8f64402796aa",
+      "text": "Heavier objects fall faster than lighter objects",
+      "is_true": false,
+      "error_type": "factual",
+      "correct_version": "In a vacuum, all objects fall at the same rate regardless of mass. Air resistance causes lighter objects to fall slower in atmosphere.",
+      "reasoning_gap": null,
+      "confidence": "high"
+    }
+  ],
+  "unknown_facts": [
+    {
+      "fact_id": "06387fca-a966-4844-abff-482342cc689a",
+      "description": "The mathematical relationship between torque and angular momentum",
+      "question": "What is the mathematical relationship between torque and angular momentum?",
+      "context": "I understand linear momentum but not how it relates to rotational motion",
+      "category": "gap",
+      "related_claims": ["5a44fd61-e475-4f9f-8a67-51502ee15ce6"]
+    },
+    {
+      "fact_id": "202d5452-8af4-483b-86d9-65484fb28d60",
+      "description": "How to calculate the center of mass for irregular objects",
+      "question": "How do you calculate the center of mass for irregular objects?",
+      "context": "I know the concept but not the calculation method",
+      "category": "gap",
+      "related_claims": []
+    },
+    {
+      "fact_id": "fbc46f64-47d3-47f4-bb69-133eb56f6051",
+      "description": "The difference between static and kinetic friction coefficients",
+      "question": "What is the difference between static and kinetic friction coefficients?",
+      "context": "I know friction exists but not the details of different types",
+      "category": "gap",
+      "related_claims": []
+    }
+  ],
+  "metadata": {
+    "duration_minutes": 45,
+    "llm_model": "claude-3-5-sonnet-20241022",
+    "session_type": "explanation"
+  }
+}
