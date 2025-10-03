@@ -206,4 +206,95 @@ export const getSearchStats = async (query) => {
   }
 };
 
+// Admin API
+export const clearDatabase = async () => {
+  try {
+    const response = await api.post('/admin/clear');
+    return response.data;
+  } catch (error) {
+    handleError(error);
+  }
+};
+
+export const backupDatabase = async () => {
+  try {
+    const response = await fetch('/api/admin/backup');
+    if (!response.ok) {
+      throw new Error('Failed to create backup');
+    }
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `feynlearn_backup_${new Date().toISOString().replace(/[:.]/g, '-')}.db`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+    return { success: true };
+  } catch (error) {
+    console.error('Backup error:', error);
+    throw new Error(error.message || 'Failed to create backup');
+  }
+};
+
+export const restoreDatabase = async (file) => {
+  try {
+    const formData = new FormData();
+    formData.append('file', file);
+    
+    const response = await fetch('/api/admin/restore', {
+      method: 'POST',
+      body: formData,
+    });
+    
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.detail || 'Failed to restore database');
+    }
+    
+    return await response.json();
+  } catch (error) {
+    console.error('Restore error:', error);
+    throw new Error(error.message || 'Failed to restore database');
+  }
+};
+
+// Housekeeping API
+export const getHousekeepingPrompt = async () => {
+  try {
+    const response = await api.get('/housekeeping/prompt');
+    return response.data;
+  } catch (error) {
+    handleError(error);
+  }
+};
+
+export const importHousekeepingLabels = async (labels, merge = true) => {
+  try {
+    const response = await api.post('/housekeeping/import', { labels, merge });
+    return response.data;
+  } catch (error) {
+    handleError(error);
+  }
+};
+
+export const getHousekeepingLabels = async () => {
+  try {
+    const response = await api.get('/housekeeping/labels');
+    return response.data;
+  } catch (error) {
+    handleError(error);
+  }
+};
+
+export const getHousekeepingStatistics = async () => {
+  try {
+    const response = await api.get('/housekeeping/statistics');
+    return response.data;
+  } catch (error) {
+    handleError(error);
+  }
+};
+
 export default api;

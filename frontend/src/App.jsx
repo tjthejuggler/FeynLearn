@@ -9,6 +9,7 @@ import StatsPanel from './components/StatsPanel';
 import PromptPanel from './components/PromptPanel';
 import SearchPanel from './components/SearchPanel';
 import ImportModal from './components/ImportModal';
+import SettingsPanel from './components/SettingsPanel';
 import { getVisualizationTree, getVisualizationStats, getTimeline, getClaims } from './services/api';
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
   const [error, setError] = useState(null);
   const [showSearch, setShowSearch] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   const [falseClaims, setFalseClaims] = useState([]);
 
   // Fetch data function (can be called to refresh)
@@ -118,49 +120,6 @@ function App() {
     console.log('Session imported successfully:', result);
   };
 
-  // Handle clear database
-  const handleClearDatabase = async () => {
-    if (!window.confirm('Are you sure you want to clear ALL data? This cannot be undone!')) {
-      return;
-    }
-    
-    try {
-      const response = await fetch('/api/admin/clear', { method: 'POST' });
-      if (response.ok) {
-        alert('Database cleared successfully');
-        window.location.reload();
-      } else {
-        const error = await response.json();
-        alert(`Failed to clear database: ${error.detail || 'Unknown error'}`);
-      }
-    } catch (error) {
-      console.error('Error clearing database:', error);
-      alert('Error clearing database');
-    }
-  };
-
-  // Handle backup database
-  const handleBackupDatabase = async () => {
-    try {
-      const response = await fetch('/api/admin/backup');
-      if (response.ok) {
-        const blob = await response.blob();
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `feynlearn_backup_${new Date().toISOString().replace(/[:.]/g, '-')}.db`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        window.URL.revokeObjectURL(url);
-      } else {
-        alert('Failed to create backup');
-      }
-    } catch (error) {
-      console.error('Error creating backup:', error);
-      alert('Error creating backup');
-    }
-  };
 
   if (loading) {
     return (
@@ -209,18 +168,11 @@ function App() {
               🔍 Search
             </button>
             <button
-              className="backup-button"
-              onClick={handleBackupDatabase}
-              title="Backup database to file"
+              className="settings-button"
+              onClick={() => setShowSettings(true)}
+              title="Settings"
             >
-              💾 Backup
-            </button>
-            <button
-              className="clear-button"
-              onClick={handleClearDatabase}
-              title="Clear all data from database"
-            >
-              🗑️ Clear DB
+              ⚙️ Settings
             </button>
           </div>
         </div>
@@ -283,6 +235,12 @@ function App() {
         isOpen={showImportModal}
         onClose={() => setShowImportModal(false)}
         onImportSuccess={handleImportSuccess}
+      />
+
+      {/* Settings Panel */}
+      <SettingsPanel
+        isOpen={showSettings}
+        onClose={() => setShowSettings(false)}
       />
     </div>
   );

@@ -2,12 +2,27 @@ import { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import { getStateColor } from '../utils/colors';
 import { formatDeweyCode } from '../utils/formatters';
+import { getHousekeepingLabels } from '../services/api';
 
 function KnowledgeCloud({ data, filters, timelinePosition, onNodeSelect, selectedNode }) {
   const svgRef = useRef(null);
   const containerRef = useRef(null);
   const [dimensions, setDimensions] = useState({ width: 800, height: 600 });
   const simulationRef = useRef(null);
+  const [deweyLabels, setDeweyLabels] = useState({});
+
+  // Load Dewey labels on mount
+  useEffect(() => {
+    const loadLabels = async () => {
+      try {
+        const data = await getHousekeepingLabels();
+        setDeweyLabels(data.labels || {});
+      } catch (error) {
+        console.error('Failed to load Dewey labels:', error);
+      }
+    };
+    loadLabels();
+  }, []);
 
   // Handle container resize
   useEffect(() => {
@@ -147,10 +162,14 @@ function KnowledgeCloud({ data, filters, timelinePosition, onNodeSelect, selecte
         onNodeSelect(d);
       })
       .on('mouseover', (event, d) => {
+        // Get label from housekeeping or fall back to code
+        const label = deweyLabels[d.dewey_code] || d.dewey_code;
+        
         tooltip
           .style('visibility', 'visible')
           .html(`
-            <strong>${formatDeweyCode(d.dewey_code, d.description)}</strong><br/>
+            <strong>${label}</strong><br/>
+            Code: ${d.dewey_code}<br/>
             State: ${d.knowledge_state}<br/>
             Claims: ${d.total_claims}<br/>
             True: ${d.true_claims} | False: ${d.false_claims}<br/>
@@ -188,7 +207,7 @@ function KnowledgeCloud({ data, filters, timelinePosition, onNodeSelect, selecte
       simulation.stop();
       tooltip.remove();
     };
-  }, [data, dimensions, filters, selectedNode, timelinePosition]);
+  }, [data, dimensions, filters, selectedNode, timelinePosition, deweyLabels]);
 
   // Helper function to calculate node radius
   const getNodeRadius = (node) => {

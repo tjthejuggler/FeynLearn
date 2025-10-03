@@ -85,6 +85,7 @@ class SessionSummaryResponse(BaseModel):
     factual_errors: int
     logical_errors: int
     knowledge_gaps: int
+    unknown_facts: List[UnknownFactResponse]
     metadata: Dict[str, Any]
 
 

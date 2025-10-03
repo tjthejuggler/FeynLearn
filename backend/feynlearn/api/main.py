@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 
-from feynlearn.api.routes import admin, analysis, claims, dewey, prompts, search, sessions, visualization, import_routes
+from feynlearn.api.routes import admin, analysis, claims, dewey, prompts, search, sessions, visualization, import_routes, housekeeping
 
 app = FastAPI(
     title="FeynLearn API",
@@ -34,6 +34,7 @@ app.include_router(dewey.router, prefix="/api/dewey", tags=["dewey"])
 app.include_router(prompts.router, prefix="/api", tags=["prompts"])
 app.include_router(search.router, prefix="/api", tags=["search"])
 app.include_router(import_routes.router, prefix="/api", tags=["import"])
+app.include_router(housekeeping.router, prefix="/api/housekeeping", tags=["housekeeping"])
 app.include_router(admin.router, tags=["admin"])
 
 @app.get("/health")

@@ -7,14 +7,17 @@ Provides endpoints for browsing and searching the Dewey Decimal Classification s
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import and_, func, select
+from sqlalchemy.orm import Session
 
-from feynlearn.api.dependencies import get_dewey_classifier
+from feynlearn.api.dependencies import get_db, get_dewey_classifier
 from feynlearn.api.models import (
     DeweyCategory,
     DeweyHierarchyResponse,
     DeweySearchResult,
 )
 from feynlearn.knowledge import DeweyClassifier
+from feynlearn.storage import ClaimRepository
 
 router = APIRouter()
 
@@ -190,3 +193,68 @@ def search_categories(
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to search categories: {str(e)}")
+
+
+@router.get("/{code}/stats")
+def get_dewey_stats(
+    code: str,
+    db: Session = Depends(get_db),
+):
+    """
+    Get statistics for a specific Dewey code, including all child categories.
+    
+    Returns aggregated counts of claims (total, true, false) and unknown facts
+    for the specified Dewey code and all its descendants.
+    """
+    try:
+        from feynlearn.storage import SessionRepository
+        
+        # Use SessionRepository to get ALL sessions, then filter manually
+        session_repo = SessionRepository(db)
+        all_sessions = session_repo.get_all(limit=None)
+        
+        # Filter sessions that match the Dewey code hierarchy
+        # Dewey codes work like this:
+        # - "700" (ends in 00) = top level, should match 700-799 (prefix "7")
+        # - "790" (ends in 0, not 00) = second level, should match 790-799 (prefix "79")
+        # - "791" (3 digits, doesn't end in 0) = third level, should match 791.x (prefix "791")
+        # - "791.3" = fourth level, should match 791.3x (prefix "791.3")
+        # - "791.34" = fifth level, exact match (prefix "791.34")
+        
+        if len(code) == 3 and code.endswith('00'):
+            # Top-level category like "700" - match first digit only
+            prefix = code[0]
+        elif len(code) == 3 and code.endswith('0'):
+            # Second-level category like "790" - match first two digits
+            prefix = code[:2]
+        else:
+            # All other cases - exact prefix match
+            prefix = code
+        
+        sessions = [s for s in all_sessions if s.dewey_decimal and s.dewey_decimal.startswith(prefix)]
+        
+        # Aggregate statistics across all matching sessions
+        total_claims = 0
+        true_claims = 0
+        false_claims = 0
+        unknown_facts = 0
+        
+        for session in sessions:
+            for claim in session.claims:
+                total_claims += 1
+                if claim.is_true:
+                    true_claims += 1
+                else:
+                    false_claims += 1
+            
+            unknown_facts += len(session.unknown_facts)
+        
+        return {
+            "dewey_code": code,
+            "total_claims": total_claims,
+            "true_claims": true_claims,
+            "false_claims": false_claims,
+            "unknown_facts": unknown_facts,
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to get stats: {str(e)}")

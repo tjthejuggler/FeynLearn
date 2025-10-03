@@ -154,9 +154,19 @@ def import_session_json(request: ImportRequest):
     try:
         from feynlearn.models.schemas import LearningSession
         from feynlearn.storage import get_session, SessionRepository
+        from feynlearn.housekeeping.storage import HousekeepingStorage
         
         # Transform LLM format to our format
         transformed_data = transform_llm_json(request.json_data)
+        
+        # Import dewey_labels if present in the original data
+        if 'dewey_labels' in request.json_data and isinstance(request.json_data['dewey_labels'], dict):
+            try:
+                housekeeping_storage = HousekeepingStorage()
+                count = housekeeping_storage.update_labels(request.json_data['dewey_labels'])
+                print(f"Imported {count} Dewey decimal labels into housekeeping storage")
+            except Exception as e:
+                print(f"Warning: Failed to import Dewey labels: {e}")
         
         # Validate with Pydantic
         session = LearningSession(**transformed_data)

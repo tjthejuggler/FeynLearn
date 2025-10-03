@@ -89,6 +89,16 @@ def _session_to_summary(session) -> SessionSummaryResponse:
         factual_errors=factual_errors,
         logical_errors=logical_errors,
         knowledge_gaps=len(session.unknown_facts),
+        unknown_facts=[
+            {
+                "fact_id": f.fact_id,
+                "description": f.description,
+                "category": f.category,
+                "related_claims": f.related_claims,
+                "session_id": session.session_id,
+            }
+            for f in session.unknown_facts
+        ],
         metadata=session.metadata.model_dump() if hasattr(session.metadata, 'model_dump') else session.metadata.__dict__,
     )
 

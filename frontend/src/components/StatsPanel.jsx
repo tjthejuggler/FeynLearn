@@ -42,7 +42,7 @@ function StatsPanel({ stats }) {
           <div className="stat-icon">❓</div>
           <div className="stat-info">
             <span className="stat-label">Unknown Facts</span>
-            <span className="stat-value">{formatNumber(stats.total_unknown_facts)}</span>
+            <span className="stat-value">{formatNumber(stats.knowledge_gaps ?? 0)}</span>
           </div>
         </div>
       </div>

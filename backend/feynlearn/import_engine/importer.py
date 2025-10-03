@@ -7,11 +7,12 @@ Handles importing learning sessions from JSON files into the database.
 import logging
 from datetime import datetime
 from pathlib import Path
-from typing import List
+from typing import List, Dict
 from uuid import uuid4
 
 from feynlearn.models.schemas import LearningSession
 from feynlearn.storage import get_session, SessionRepository
+from feynlearn.housekeeping.storage import HousekeepingStorage
 from .exceptions import DuplicateSessionError, ValidationError
 from .validator import validate_json_file, validate_session_data, validate_dewey_code
 
@@ -28,7 +29,7 @@ class SessionImporter:
     
     def __init__(self):
         """Initialize the SessionImporter."""
-        pass
+        self.housekeeping_storage = HousekeepingStorage()
     
     def import_session(
         self,
@@ -79,6 +80,10 @@ class SessionImporter:
                     raise DuplicateSessionError(
                         f"Session {session.session_id} already exists in database"
                     )
+            
+            # Import dewey_labels if present in the data
+            if 'dewey_labels' in data and isinstance(data['dewey_labels'], dict):
+                self._import_dewey_labels(data['dewey_labels'])
             
             # Import the session
             repo.create(session)
@@ -220,3 +225,19 @@ class SessionImporter:
                     logger.debug(f"Generated fact_id: {fact['fact_id']}")
         
         return data
+    
+    def _import_dewey_labels(self, dewey_labels: Dict[str, str]) -> None:
+        """
+        Import Dewey decimal labels into housekeeping storage.
+        
+        Args:
+            dewey_labels: Dictionary mapping Dewey codes to their labels
+        """
+        if not dewey_labels:
+            return
+        
+        try:
+            count = self.housekeeping_storage.update_labels(dewey_labels)
+            logger.info(f"Imported {count} Dewey decimal labels into housekeeping storage")
+        except Exception as e:
+            logger.warning(f"Failed to import Dewey labels: {e}")

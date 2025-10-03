@@ -46,6 +46,13 @@ I want to learn something new using the Feynman Technique. Please help me throug
   "topic": "the topic being learned",
   "dewey_decimal": "appropriate Dewey Decimal classification",
   "timestamp": "ISO 8601 timestamp",
+  "dewey_labels": {
+    "700": "Arts & Recreation",
+    "790": "Recreational & performing arts",
+    "791": "Public performances",
+    "791.3": "Circuses & acrobatics",
+    "791.34": "Juggling"
+  },
   "claims": [
     {
       "id": "claim-1",
@@ -67,6 +74,8 @@ I want to learn something new using the Feynman Technique. Please help me throug
   "summary": "Overall assessment of my understanding"
 }
 ```
+
+**IMPORTANT**: The `dewey_labels` field must include descriptive labels for ALL hierarchy levels of the dewey_decimal code. For example, if dewey_decimal is "791.34", you must provide labels for: 700 (main class), 790 (division), 791 (section), 791.3 (subsection), and 791.34 (specific topic). This helps users understand the full classification hierarchy.
 
 5. **Help me improve**: Suggest specific areas to study and offer to explain concepts I'm struggling with.
 
